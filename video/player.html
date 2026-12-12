@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Documentary Player (08:00) — Opting Out in a Hyper-Dense City</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; width: 100%; overflow: hidden; background: #0B0D10; color: #F3EFE6; font-family: 'Inter', 'Segoe UI', sans-serif; }
+  body { display: flex; flex-direction: column; }
+  .viewport-wrap { flex: 1; min-height: 180px; position: relative; background: #000; overflow: hidden; }
+  /* C3 FIX: Absolute centered 1920x1080 stage box never shrinks as a flex item before uniform scaling */
+  .stage-box {
+    position: absolute; left: 50%; top: 50%;
+    width: 1920px; height: 1080px;
+    margin-left: -960px; margin-top: -540px;
+    transform-origin: center center;
+    background: #111317; overflow: hidden;
+  }
+  #page-frame { width: 1920px; height: 1080px; border: none; pointer-events: none; display: block; }
+  .caption-bar {
+    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+    max-width: 88%; padding: 7px 14px; border-radius: 4px;
+    background: rgba(11,13,16,0.86); border: 1px solid rgba(243,239,230,0.16);
+    font-size: clamp(12px, 1.8vw, 16px); line-height: 1.4; text-align: center; color: #F7F4EC;
+    pointer-events: none; transition: opacity 0.15s; z-index: 12;
+  }
+  .caption-bar.hidden { opacity: 0; }
+  .director-hud {
+    position: absolute; top: 12px; right: 12px; width: min(350px, calc(100% - 24px));
+    background: rgba(17,19,23,0.95); border: 1px solid #C98A2E; border-left: 4px solid #C83E2B;
+    padding: 12px 14px; font-size: 12px; line-height: 1.46; display: none; z-index: 20;
+    max-height: calc(100% - 24px); overflow-y: auto;
+  }
+  .director-hud.visible { display: block; }
+  .director-hud h4 { font-family: 'Consolas', monospace; color: #E2A94B; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .director-hud p { margin-bottom: 5px; color: #D5D9E0; }
+  .director-hud strong { color: #FFFFFF; }
+  .play-overlay {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: none;
+    background: rgba(11,13,16,0.56); color: #F3EFE6;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: 16px; cursor: pointer; z-index: 15; transition: opacity 0.2s; text-align: center;
+  }
+  .play-overlay.hidden { opacity: 0; pointer-events: none; visibility: hidden; }
+  .play-circle {
+    width: 72px; height: 72px; border-radius: 50%; background: #C83E2B;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .play-circle svg { width: 30px; height: 30px; fill: #FFF; margin-left: 4px; }
+  .controls {
+    background: #14171D; border-top: 1px solid #282E38;
+    padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .chapters-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .ch-pill {
+    border: 1px solid #2C3340; background: #1B2028; color: #B4B9C2;
+    padding: 4px 9px; font-family: 'Consolas', monospace; font-size: 11px;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .ch-pill.active { background: #C83E2B; color: #FFF; border-color: #C83E2B; }
+  /* C3 FIX: Responsive wrapping controls so nothing overflows at 320px/375px */
+  .scrub-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ctrl-btn {
+    border: 1px solid #323A47; background: #1C212A; color: #F3EFE6;
+    padding: 5px 10px; font-family: 'Consolas', monospace; font-size: 11px;
+    cursor: pointer; white-space: nowrap;
+  }
+  .ctrl-btn.on { border-color: #E2A94B; color: #E2A94B; }
+  .ctrl-btn:focus-visible, .ch-pill:focus-visible, .play-overlay:focus-visible, #scrubber:focus-visible {
+    outline: 2px solid #E2A94B; outline-offset: 2px;
+  }
+  #scrubber { flex: 1 1 120px; min-width: 90px; accent-color: #C83E2B; cursor: pointer; }
+  .time-readout { font-family: 'Consolas', monospace; font-size: 11.5px; color: #B4B9C2; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="viewport-wrap" id="vwrap">
+    <div class="stage-box" id="stage-box">
+      <iframe id="page-frame" src="pages/ch1_skyline.html" title="Documentary animated visual stage"></iframe>
+    </div>
+    <div class="caption-bar" id="caption-bar" aria-live="polite">Press Play to begin the 08:00 English documentary narration &amp; OpenFilm visual essay.</div>
+    <aside class="director-hud" id="director-hud" aria-label="Live-Action Director Shooting Notes">
+      <h4>Live-Action Director's Shooting Notes</h4>
+      <div id="hud-body"></div>
+    </aside>
+    <button type="button" class="play-overlay" id="play-overlay" aria-label="Play 8-minute documentary">
+      <span class="play-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg></span>
+      <span style="font-family:Georgia,serif;font-size:clamp(15px,2.4vw,21px);">Play Documentary (08:00) · English Voiceover + OpenFilm Motion Graphics</span>
+      <span style="font-family:Consolas,monospace;font-size:11.5px;color:#B4B9C2;">Synced to master_data.json · 100% Offline Playback · Toggle Director's Shooting Notes Anytime</span>
+    </button>
+  </div>
+
+  <div class="controls" role="region" aria-label="Documentary Playback Controls">
+    <div class="chapters-row" id="chapters-row" role="tablist" aria-label="Documentary Chapters"></div>
+    <div class="scrub-row">
+      <button type="button" class="ctrl-btn" id="btn-play" aria-label="Play or pause documentary">▶ Play</button>
+      <input type="range" id="scrubber" aria-label="Documentary timeline position in seconds" min="0" max="480" step="0.1" value="0">
+      <span class="time-readout" id="time-readout">00:00 / 08:00</span>
+      <div class="ctrl-group">
+        <button type="button" class="ctrl-btn on" id="btn-cc" aria-pressed="true">CC On</button>
+        <button type="button" class="ctrl-btn" id="btn-notes" aria-pressed="false">Shooting Notes</button>
+        <button type="button" class="ctrl-btn on" id="btn-bed" aria-pressed="true">Ambient</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="vo-audio" preload="auto"></audio>
+  <audio id="bed-audio" src="assets/ambient_bed.wav" loop preload="auto"></audio>
+
+  <script src="timings_bundle.js"></script>
+  <script>
+  (function() {
+    const PD = window.HK_PLAYER_DATA;
+    const total = PD.timings.total_duration_seconds;
+    const playbackSpeed = PD.timings.playback_speed || 1.0;
+    const chapters = PD.timings.chapters;
+    const allScenes = chapters.flatMap(c => c.scenes);
+    const cues = PD.cues;
+
+    const vwrap = document.getElementById('vwrap');
+    const stageBox = document.getElementById('stage-box');
+    const iframe = document.getElementById('page-frame');
+    const capBar = document.getElementById('caption-bar');
+    const hud = document.getElementById('director-hud');
+    const hudBody = document.getElementById('hud-body');
+    const overlay = document.getElementById('play-overlay');
+    const btnPlay = document.getElementById('btn-play');
+    const scrubber = document.getElementById('scrubber');
+    const timeOut = document.getElementById('time-readout');
+    const btnCC = document.getElementById('btn-cc');
+    const btnNotes = document.getElementById('btn-notes');
+    const btnBed = document.getElementById('btn-bed');
+    const chRow = document.getElementById('chapters-row');
+    const vo = document.getElementById('vo-audio');
+    const bed = document.getElementById('bed-audio');
+    bed.volume = 0.24;
+
+    scrubber.max = total.toFixed(1);
+
+    let playing = false;
+    let currentTime = 0;
+    let clockEpochPerf = 0;
+    let clockEpochTime = 0;
+    let rafId = null;
+    let activeChapterIdx = 0;
+    let readyChapterNum = 0;
+    let pendingFrameT = 0;
+    let lastHudChapter = -1;
+    let activeSceneId = null;
+    let ccOn = true;
+    let bedOn = true;
+    let hasStarted = false;
+
+    function fmt(s) {
+      const clamped = Math.max(0, Math.min(total, s));
+      const m = Math.floor(clamped / 60), r = Math.floor(clamped % 60);
+      return String(m).padStart(2,'0') + ':' + String(r).padStart(2,'0');
+    }
+
+    function fitStage() {
+      const w = Math.max(1, vwrap.clientWidth), h = Math.max(1, vwrap.clientHeight);
+      const scale = Math.min(w / 1920, h / 1080);
+      stageBox.style.transform = `scale(${scale.toFixed(5)})`;
+    }
+    window.addEventListener('resize', fitStage);
+    if (window.ResizeObserver) new ResizeObserver(fitStage).observe(vwrap);
+    fitStage();
+
+    // C2 FIX: postMessage handshake works cleanly under file:// AND http:// with zero SecurityError!
+    function sendFrameToChild(localT) {
+      pendingFrameT = localT;
+      if (readyChapterNum === activeChapterIdx + 1 && iframe.contentWindow) {
+        iframe.contentWindow.postMessage({ type: 'OPENFILM_FRAME', t: localT }, '*');
+      }
+    }
+
+    window.addEventListener('message', (ev) => {
+      if (ev.source !== iframe.contentWindow) return;
+      const d = ev.data;
+      if (d && d.type === 'OPENFILM_READY' && d.chapter === activeChapterIdx + 1) {
+        readyChapterNum = d.chapter;
+        sendFrameToChild(pendingFrameT);
+      }
+    });
+
+    chapters.forEach((c, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.role = 'tab';
+      b.className = 'ch-pill' + (idx === 0 ? ' active' : '');
+      b.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+      b.textContent = `Ch ${c.chapter_index} (${c.time_range_label}): ${c.title.replace(/^Chapter \d+:\s*/, '')}`;
+      b.addEventListener('click', () => seekTo(c.start));
+      chRow.appendChild(b);
+    });
+
+    function syncBedPosition(t) {
+      if (!bedOn) return;
+      try {
+        const bedDur = Number.isFinite(bed.duration) && bed.duration > 1 ? bed.duration : total;
+        bed.currentTime = t % bedDur;
+      } catch (e) {}
+    }
+
+    function updateHudIfNeeded(chNum) {
+      if (chNum === lastHudChapter) return;
+      lastHudChapter = chNum;
+      const dn = PD.director_notes[String(chNum)];
+      if (dn) {
+        hudBody.innerHTML = `<p><strong>Location:</strong> ${dn.location}</p><p><strong>Light Window:</strong> ${dn.window}</p><p><strong>Camera / Lens:</strong> ${dn.camera}</p><p><strong>Ambient Sound:</strong> ${dn.ambient}</p><p style="color:#E2A94B;"><strong>OpenFilm Workflow:</strong> ${dn.swap_hint}</p>`;
+      }
+    }
+
+    function renderAt(t, forceAudioSync) {
+      currentTime = Math.max(0, Math.min(total, t));
+      scrubber.value = currentTime.toFixed(1);
+      timeOut.textContent = `${fmt(currentTime)} / ${fmt(total)}`;
+
+      let chIdx = chapters.findIndex(c => currentTime >= c.start && currentTime < c.end);
+      if (chIdx === -1) chIdx = currentTime < chapters[0].start ? 0 : chapters.length - 1;
+      const ch = chapters[chIdx];
+
+      if (chIdx !== activeChapterIdx) {
+        activeChapterIdx = chIdx;
+        readyChapterNum = 0;
+        iframe.src = PD.pages[chIdx];
+      }
+      chRow.querySelectorAll('.ch-pill').forEach((p, i) => {
+        p.classList.toggle('active', i === chIdx);
+        p.setAttribute('aria-selected', i === chIdx ? 'true' : 'false');
+      });
+
+      const localT = Math.max(0, currentTime - ch.start);
+      sendFrameToChild(localT);
+      updateHudIfNeeded(ch.chapter_index);
+
+      // M7 FIX: Clear captions outside active cue even when paused
+      const cue = cues.find(c => currentTime >= c.start && currentTime <= c.end);
+      if (!ccOn) {
+        capBar.classList.add('hidden');
+      } else if (cue) {
+        capBar.textContent = cue.text;
+        capBar.classList.remove('hidden');
+      } else if (!hasStarted && currentTime === 0) {
+        capBar.textContent = 'Press Play to begin the 08:00 English documentary narration & OpenFilm visual essay.';
+        capBar.classList.remove('hidden');
+      } else {
+        capBar.textContent = '';
+        capBar.classList.add('hidden');
+      }
+
+      if (playing) {
+        const sc = allScenes.find(s => currentTime >= s.start && currentTime < s.end - 0.08);
+        if (sc) {
+          const expectedMediaOffset = Math.max(0, (currentTime - sc.start) * playbackSpeed);
+          if (activeSceneId !== sc.id || forceAudioSync) {
+            activeSceneId = sc.id;
+            if (!vo.getAttribute('src') || !vo.getAttribute('src').endsWith(sc.audio_file)) {
+              vo.src = sc.audio_file;
+            }
+            vo.playbackRate = playbackSpeed;
+            try { vo.currentTime = expectedMediaOffset; } catch (e) {}
+            vo.play().catch((err) => {
+              capBar.textContent = 'Audio playback blocked by browser policy — click Play again.';
+              capBar.classList.remove('hidden');
+            });
+          } else if (Math.abs(vo.currentTime - expectedMediaOffset) > 0.45 && !vo.paused) {
+            try { vo.currentTime = expectedMediaOffset; } catch (e) {}
+          }
+        } else if (activeSceneId !== null) {
+          activeSceneId = null;
+          vo.pause();
+        }
+      }
+    }
+
+    function tick(now) {
+      if (!playing) return;
+      const elapsed = (now - clockEpochPerf) / 1000;
+      const nextT = clockEpochTime + elapsed;
+      if (nextT >= total) {
+        pause();
+        renderAt(total, false);
+        return;
+      }
+      renderAt(nextT, false);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+      if (currentTime >= total - 0.15) {
+        currentTime = 0; // M7 FIX: Clean replay from EOF!
+      }
+      hasStarted = true;
+      playing = true;
+      overlay.classList.add('hidden');
+      btnPlay.textContent = '❚❚ Pause';
+      clockEpochPerf = performance.now();
+      clockEpochTime = currentTime;
+      activeSceneId = null;
+      syncBedPosition(currentTime);
+      if (bedOn) bed.play().catch(() => {});
+      renderAt(currentTime, true);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function pause() {
+      playing = false;
+      if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+      btnPlay.textContent = '▶ Play';
+      vo.pause();
+      bed.pause();
+      activeSceneId = null;
+    }
+
+    function seekTo(t) {
+      currentTime = Math.max(0, Math.min(total, t));
+      clockEpochPerf = performance.now();
+      clockEpochTime = currentTime;
+      activeSceneId = null;
+      vo.pause();
+      syncBedPosition(currentTime);
+      renderAt(currentTime, true);
+      if (playing && bedOn) bed.play().catch(() => {});
+    }
+
+    overlay.addEventListener('click', play);
+    btnPlay.addEventListener('click', () => playing ? pause() : play());
+    scrubber.addEventListener('input', () => seekTo(Number(scrubber.value)));
+    btnCC.addEventListener('click', () => {
+      ccOn = !ccOn;
+      btnCC.classList.toggle('on', ccOn);
+      btnCC.setAttribute('aria-pressed', String(ccOn));
+      btnCC.textContent = ccOn ? 'CC On' : 'CC Off';
+      renderAt(currentTime, false);
+    });
+    btnNotes.addEventListener('click', () => {
+      const v = !hud.classList.contains('visible');
+      hud.classList.toggle('visible', v);
+      btnNotes.classList.toggle('on', v);
+      btnNotes.setAttribute('aria-pressed', String(v));
+    });
+    btnBed.addEventListener('click', () => {
+      bedOn = !bedOn;
+      btnBed.classList.toggle('on', bedOn);
+      btnBed.setAttribute('aria-pressed', String(bedOn));
+      if (!bedOn) {
+        bed.pause();
+      } else {
+        syncBedPosition(currentTime);
+        if (playing) bed.play().catch(() => {});
+      }
+    });
+
+    renderAt(0, false);
+  })();
+  </script>
+</body>
+</html>

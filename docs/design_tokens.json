@@ -1,0 +1,57 @@
+{
+  "theme_name": "Hong Kong Broadsheet Editorial & Exhibition System",
+  "style_direction": "Longform Editorial News Feature (FT / NYT / The Pudding inspired) paired with Academic Exhibition clarity and Dark Documentary Cinema for Video",
+  "colors": {
+    "editorial_light": {
+      "bg_paper": "#F6F4EF",
+      "bg_surface": "#FFFFFF",
+      "bg_muted": "#ECE8DF",
+      "ink_primary": "#14171A",
+      "ink_secondary": "#4A525A",
+      "ink_muted": "#6E7680",
+      "border_hairline": "#D8D3C8",
+      "border_strong": "#14171A"
+    },
+    "documentary_dark": {
+      "bg_canvas": "#111317",
+      "bg_panel": "#1A1E24",
+      "ink_primary": "#F3EFE6",
+      "ink_secondary": "#B4B9C2",
+      "border_hairline": "#2A303A"
+    },
+    "accents": {
+      "signal_crimson": "#C83E2B",
+      "housing_teal": "#1E6B64",
+      "cliff_ochre": "#C98A2E",
+      "harbour_navy": "#1E3A5F",
+      "slate_neutral": "#7A8490"
+    }
+  },
+  "typography": {
+    "web": {
+      "display_serif": "'Georgia', 'Times New Roman', serif",
+      "body_sans": "'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif",
+      "data_mono": "'Consolas', 'Courier New', monospace"
+    },
+    "office_ppt_excel": {
+      "heading_font": "Georgia",
+      "body_font": "Calibri",
+      "data_font": "Consolas"
+    }
+  },
+  "chart_palette": [
+    "#C83E2B",
+    "#1E6B64",
+    "#1E3A5F",
+    "#C98A2E",
+    "#7A8490"
+  ],
+  "voiceover_tts": {
+    "engine": "edge-tts (free, zero-cost)",
+    "primary_narrator": "en-GB-RyanNeural",
+    "secondary_hk_english_voice": "en-HK-SamNeural",
+    "alternative_female_hk_english": "en-HK-YanNeural",
+    "rate": "-4%",
+    "format": "mp3 + srt"
+  }
+}

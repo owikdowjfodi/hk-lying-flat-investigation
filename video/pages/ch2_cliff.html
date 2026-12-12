@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<div class="stage">
+
+  <img id="bg" class="bg-photo" src="../assets/housing_compression.jpg" alt="">
+  <div class="scrim"></div>
+  <div class="topbar"><span class="ch-tag">CHAPTER 02 / 06 · THE ARITHMETIC OF THE CLIFF</span><span>REVERSE MERITOCRACY &amp; RENTAL DIVERGENCE</span></div>
+  <div class="content">
+    <div class="h2">The <span class="crimson">HK$13,230</span> Public Housing Income Cliff</div>
+    <div class="lead" style="margin-bottom:32px;">Effective April 2026, a non-elderly single applicant earning above HK$13,230/month (net asset cap HK$295,000) exceeds 1-person PRH limits—below median youth pay and low-income living costs.</div>
+    <div id="bars">
+      <div class="bar-row"><div class="bar-lbl teal" style="font-weight:700;">1-Person PRH Limit (2026/27)</div><div class="bar-track"><div id="b0" class="bar-fill" style="background:#1E6B64;"></div></div><div class="bar-val teal">HK$13,230</div></div>
+      <div class="bar-row"><div class="bar-lbl">Median Wage, Ages 15–24 (2025)</div><div class="bar-track"><div id="b1" class="bar-fill"></div></div><div class="bar-val crimson">HK$15,800</div></div>
+      <div class="bar-row"><div class="bar-lbl">Low-Income Youth Living Cost (2023)</div><div class="bar-track"><div id="b2" class="bar-fill"></div></div><div class="bar-val crimson">HK$16,789</div></div>
+      <div class="bar-row"><div class="bar-lbl">JIJIS Advertised Grad Midpoint</div><div class="bar-track"><div id="b3" class="bar-fill" style="background:#C98A2E;"></div></div><div class="bar-val ochre">HK$19,750</div></div>
+      <div class="bar-row"><div class="bar-lbl">Median Wage, Ages 25–34 (2025)</div><div class="bar-track"><div id="b4" class="bar-fill" style="background:#3A6EA5;"></div></div><div class="bar-val">HK$24,500</div></div>
+    </div>
+    <div id="sdu-strip" class="kpi-row" style="margin-top:24px;opacity:0;">
+      <div class="kpi-box"><div class="kpi-lbl">RVD Rental Index (2025)</div><div class="kpi-num crimson">196.7</div><div class="kpi-sub">Surpassed 2019 annual avg (194.4) while annual sale prices fell 25.8% (391.0→290.1).</div></div>
+      <div class="kpi-box ochre-top"><div class="kpi-lbl">Subdivided Units (SDUs)</div><div class="kpi-num ochre">118.4 sq ft</div><div class="kpi-sub">Median 11 m² (~110,000 units; about 220,000 residents; ~HK$5,000 SDU-wide median rent).</div></div>
+      <div class="kpi-box teal-top"><div class="kpi-lbl">1-Person SDU Rent Burden</div><div class="kpi-num teal">37.9%</div><div class="kpi-sub">Median rent-to-income ratio for 1-person SDU households (32.0% all SDUs).</div></div>
+    </div>
+  </div>
+  <div class="source-foot"><span>Sources: HKHA (2026/27); C&amp;SD Table 210-06314A; Lingnan/Oxfam (2023, ages 18–29 &lt;HK$20k); RVD (2025); 2021 Census.</span><span>02 / 06</span></div>
+
+</div>
+<script type="module">
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+window.film = {
+  duration: 98.66,
+  frame(t) {
+    const safeT = Number.isFinite(t) ? clamp(t, 0, 98.66) : 0;
+
+    const p = clamp(safeT / 98.66, 0, 1);
+    document.getElementById('bg').style.transform = `scale(${(1.02 + p * 0.08).toFixed(4)})`;
+    const vals = [13230, 15800, 16789, 19750, 24500];
+    vals.forEach((v, i) => {
+      const w = ease((safeT - (3 + i * 2.2)) / 2.0) * (v / 28000) * 100;
+      document.getElementById('b' + i).style.width = w.toFixed(2) + '%';
+    });
+    document.getElementById('sdu-strip').style.opacity = ease((safeT - 55.2) / 2.2).toFixed(3);
+
+  }
+};
+window.film.frame(0);
+window.addEventListener('message', (ev) => {
+  const d = ev.data;
+  if (d && d.type === 'OPENFILM_FRAME' && typeof d.t === 'number') {
+    window.film.frame(d.t);
+  }
+});
+if (window.parent && window.parent !== window) {
+  window.parent.postMessage({ type: 'OPENFILM_READY', chapter: 2 }, '*');
+}
+</script>
+</body>
+</html>

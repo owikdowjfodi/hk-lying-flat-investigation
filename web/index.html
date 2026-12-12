@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opting Out in a Hyper-Dense City — Hong Kong's "Lying Flat" Investigation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="chart-tooltip" id="chart-tooltip"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#top" class="brand">
+        <span class="brand-kicker">Special Investigation</span>
+        <span class="brand-title">Lying Flat in Hong Kong</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Sections">
+        <a href="#housing">Housing Cliff</a>
+        <a href="#interactive-lab">Calculator</a>
+        <a href="#burnout">Burnout</a>
+        <a href="#documentary">8-Min Film</a>
+        <a href="#culture">East Asia</a>
+        <a href="#surveys">Data &amp; Archive</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container">
+        <div class="edition-bar">
+          <span><span class="edition-tag">HONG KONG SOCIAL ISSUE REPORT</span> · VOL. 01 · DATA WINDOW 2015–2026</span>
+          <span>SINGLE SOURCE OF TRUTH · 14 SURVEYS · OFFICIAL C&amp;SD / HKHA / RVD DATA</span>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <h1>Opting Out in a Hyper-Dense City</h1>
+            <p class="hero-deck">
+              Why Hong Kong's <em>"lying flat"</em> (tangping) movement is neither mass generational surrender nor mere apathy—but a lucid recalculation inside the world's most expensive housing equation.
+            </p>
+            <div class="byline">
+              <span><strong>Investigation &amp; Interactive Graphics:</strong> Multi-AI Research Desk (Gemini 4 × GPT-6.2)</span>
+              <span><strong>Language:</strong> English Edition</span>
+              <span><strong>Format:</strong> Longform Editorial · 8-Min Film · Academic Archive</span>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <img src="assets/hero_skyline_dusk.jpg" alt="Solitary young adult seated along Victoria Harbour waterfront gazing across illuminated Hong Kong Island skyline at dusk" />
+            <figcaption>
+              <strong>Victoria Harbour at blue hour.</strong> Behind the world's #1 least affordable housing market for 16 consecutive years, youth pessimism on upward social mobility reached a 10-year high of 59.7% in late 2025.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="kpi-strip" id="kpi-strip" aria-label="Headline Empirical Indicators"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: HOUSING & RENTAL DIVERGENCE -->
+    <section class="chapter" id="housing">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker">Chapter I · Structural Economics</div>
+          <h2>Cooling Home Prices, Rising Rents, and the 14.1× Wall</h2>
+          <p class="chapter-lead">Even after a four-year property correction, Hong Kong remains "impossibly unaffordable"—while private rents surged past their 2019 annual average.</p>
+        </div>
+
+        <div class="reading-col">
+          <p class="dropcap">
+            When the term <em>tangping</em> ("lying flat") crossed into Hong Kong discourse in 2021, commentators initially treated it as an import from Mainland China's exhausted tech workers rebelling against "996" schedules. Yet official statistics from the Census and Statistics Department (C&amp;SD), the Rating and Valuation Department (RVD), and Demographia reveal a distinctly Hong Kong engine: structural housing arithmetic.
+          </p>
+          <p>
+            According to Demographia's 2026 International Housing Affordability edition (Q3 2025 data across 95 surveyed major markets), Hong Kong has ranked <strong>#1 least affordable for 16 straight years</strong>. Its median price-to-income multiple eased from an extraordinary <strong>23.2× peak in 2021</strong> to <strong>14.1× in 2025</strong>—still well past the 9.0× threshold classified as "impossibly unaffordable." Worse for young non-owners, the RVD Private Domestic Rental Index climbed to <strong>196.7</strong> in 2025, surpassing its 2019 annual average (194.4) even as annual sale prices fell 25.8% from their 2019 annual average (391.0).
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3 class="chart-title">Affordability vs. Rental Squeeze (2019–2025)</h3>
+                <p class="chart-sub">Switch between Demographia's global price-to-income multiple and RVD's sale-vs-rent divergence.</p>
+              </div>
+              <div class="pill-group">
+                <button type="button" class="pill-btn active" data-housing-mode="demographia">Price-to-Income</button>
+                <button type="button" class="pill-btn" data-housing-mode="rvd">Sale vs. Rent</button>
+              </div>
+            </div>
+            <svg id="chart-housing" class="svg-chart" viewBox="0 0 620 310" role="img" aria-label="Hong Kong Housing Affordability and RVD Divergence Chart"></svg>
+            <div class="chart-footnote">Sources: Demographia International Housing Affordability (2020–2026 Editions); Rating and Valuation Department (RVD) annual indices.</div>
+          </div>
+
+          <figure class="photo-plate">
+            <img src="assets/housing_compression.jpg" alt="Architectural juxtaposition of Hong Kong public housing estate geometry and dense Sham Shui Po tenement facades at dusk" />
+            <figcaption>
+              <strong>Two sides of vertical density.</strong> While ~110,000 subdivided flats house over 220,000 residents in a median 118.4 sq ft, non-elderly single applicants face an 80,600-person Public Rental Housing backlog.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- CHAPTER 2: THE REVERSE MERITOCRACY INCOME CLIFF -->
+        <div class="split-grid" style="margin-top:40px;">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3 class="chart-title">The "Reverse Meritocracy" Income Cliff (HK$/Month)</h3>
+                <p class="chart-sub">The 2026/27 1-person PRH income limit (HK$13,230) sits below both entry-level youth earnings and living costs.</p>
+              </div>
+            </div>
+            <svg id="chart-cliff" class="svg-chart" viewBox="0 0 680 330" role="img" aria-label="PRH Income Cliff vs Hong Kong Youth Wage Benchmarks"></svg>
+            <div class="chart-footnote">Sources: HKHA (effective Apr 1, 2026: HK$13,230 income / HK$295,000 net asset limit); C&amp;SD Table 210-06314A (2025, excl. FDHs); Lingnan Univ./Oxfam (2023); JIJIS &amp; UGC (2024/25).</div>
+          </div>
+
+          <div class="chart-card">
+            <h3 class="chart-title">Spatial Compression: 118.4 sq ft vs. 430.6 sq ft</h3>
+            <p class="chart-sub">Subdivided Unit (SDU) median floor area is just 27.5% of the Hong Kong domestic household median.</p>
+            <div class="floor-viz" aria-label="Visual scale comparing 11 square metre subdivided unit to 40 square metre overall Hong Kong median flat">
+              <div class="floor-overall-label">HK Overall Median: 40.0 m² (430.6 sq ft)</div>
+              <div class="floor-sdu-rect">SDU Median<br>11.0 m² (118.4 sq ft)</div>
+            </div>
+            <div class="sdu-compare">
+              <div class="sdu-box">
+                <div class="kpi-label">1-Person SDU Rent Burden</div>
+                <div class="kpi-value" style="color:var(--crimson);font-size:1.55rem;">37.9%</div>
+                <div class="kpi-context">Median rent-to-income ratio for 1-person SDU households (~HK$5,000/mo median rent).</div>
+              </div>
+              <div class="sdu-box">
+                <div class="kpi-label">BHU Legal Floor (Cap. 658)</div>
+                <div class="kpi-value" style="color:var(--teal);font-size:1.55rem;">8.0 m²</div>
+                <div class="kpi-context">~86 sq ft statutory minimum; &gt;60% of SoCO-surveyed tenants view it as inadequate.</div>
+              </div>
+            </div>
+            <div class="chart-footnote">Sources: 2021 Population Census Thematic Report on SDUs; Housing Bureau; Basic Housing Units Ordinance (Cap. 658).</div>
+          </div>
+        </div>
+
+        <blockquote class="pull-quote">
+          "Earn a modest promotion past HK$13,230 a month and you lose eligibility for Public Rental Housing—while still remaining decades away from a private mortgage. In that dead zone, 30.5% of surveyed young adults aged 18–40 say they would consider capping their income."
+          <cite>— Synthesis of HKHA 2026/27 QPS Eligibility Rules &amp; Federation of Public Housing Estates Survey (Oct 2024, n=367)</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CALCULATOR & DIAGNOSTIC LAB -->
+    <section class="chapter" id="interactive-lab">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker">Interactive Data Tool · Built by GPT-6.2 Sol × Gemini 4 Neon</div>
+          <h2>Test the Hong Kong Arithmetic Yourself</h2>
+          <p class="chapter-lead">Simulate how income, rent, savings, and working hours collide with Hong Kong's statutory PRH ceiling—or take the 6-question empirical youth adaptation diagnostic.</p>
+        </div>
+
+        <div class="interactive-lab">
+          <div class="lab-tabs">
+            <button type="button" class="lab-tab active" data-panel="panel-calc">1. Housing &amp; PRH Cliff Calculator</button>
+            <button type="button" class="lab-tab" data-panel="panel-quiz">2. 6-Question Empirical Orientation Diagnostic</button>
+          </div>
+
+          <div class="lab-panel active" id="panel-calc">
+            <div class="preset-row">
+              <span style="font-family:Consolas;font-size:11px;color:#6E7680;align-self:center;">TRY REAL ARCHETYPES:</span>
+              <button type="button" class="preset-chip" data-income="12800" data-rent="5000" data-savings="120000" data-hours="38" data-age="24">PRH-Cap Part-Timer (HK$12.8k)</button>
+              <button type="button" class="preset-chip" data-income="19750" data-rent="7500" data-savings="90000" data-hours="50" data-age="25">JIJIS Graduate (HK$19.75k)</button>
+              <button type="button" class="preset-chip" data-income="24500" data-rent="11500" data-savings="220000" data-hours="54" data-age="30">Age 25–34 Median Earner (HK$24.5k)</button>
+              <button type="button" class="preset-chip" data-income="48000" data-rent="17000" data-savings="650000" data-hours="60" data-age="33">Central Finance Associate (HK$48k)</button>
+            </div>
+            <div class="calc-grid">
+              <div>
+                <div class="slider-field">
+                  <div class="slider-row"><label for="inp-income">Monthly Gross Income</label><span class="slider-val" id="val-income">HK$19,750</span></div>
+                  <input type="range" id="inp-income" aria-label="Monthly Gross Income in HKD" min="6000" max="70000" step="250" value="19750" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-row"><label for="inp-rent">Monthly Rent / Housing Cost</label><span class="slider-val" id="val-rent">HK$7,500</span></div>
+                  <input type="range" id="inp-rent" aria-label="Monthly Rent or Housing Cost in HKD" min="0" max="28000" step="500" value="7500" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-row"><label for="inp-savings">Current Liquid Savings / Net Assets</label><span class="slider-val" id="val-savings">HK$90,000</span></div>
+                  <input type="range" id="inp-savings" aria-label="Current Liquid Savings in HKD" min="0" max="1200000" step="10000" value="90000" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-row"><label for="inp-hours">Weekly Working Hours</label><span class="slider-val" id="val-hours">50 hrs/wk</span></div>
+                  <input type="range" id="inp-hours" aria-label="Weekly Working Hours" min="15" max="80" step="1" value="50" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-row"><label for="inp-age">Age</label><span class="slider-val" id="val-age">25 yrs</span></div>
+                  <input type="range" id="inp-age" aria-label="Age in years" min="18" max="45" step="1" value="25" />
+                </div>
+              </div>
+              <div>
+                <div id="calc-verdict" class="verdict-banner"></div>
+                <div id="calc-metrics" class="metric-mini-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-panel" id="panel-quiz">
+            <p style="margin-top:0;color:#4A525A;font-size:14px;">Answer six empirical questions derived from HKFYG, HKPH, Randstad, and Lingnan research to identify which documented Hong Kong adaptation archetype aligns closest to your outlook.</p>
+            <div id="quiz-questions"></div>
+            <button type="button" class="btn-primary" id="btn-run-diag">Compute Empirical Profile</button>
+            <div id="diag-result" class="diag-result"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: PREVALENCE, BURNOUT & DEMOGRAPHICS -->
+    <section class="chapter" id="burnout">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker">Chapter II · Empirical Prevalence &amp; Human Cost</div>
+          <h2>Not Mass Surrender—But Mounting Strain Across Classrooms and Towers</h2>
+          <p class="chapter-lead">Majorities in key polls decline lying flat (69% SoCO) or cutting pay for PRH (59.1% HKPH), yet 48% Gen Z/Millennial burnout and a 0.73 citywide fertility rate point to deep effort–reward imbalance.</p>
+        </div>
+
+        <div class="split-grid">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3 class="chart-title">Disillusionment, Burnout &amp; Demographic Signals</h3>
+                <p class="chart-sub">Explore survey benchmarks, calendar-scaled fertility decline, and youth unemployment divergence.</p>
+              </div>
+              <div class="pill-group">
+                <button type="button" class="pill-btn active" data-social-mode="burnout">Surveys</button>
+                <button type="button" class="pill-btn" data-social-mode="fertility">Fertility (TFR)</button>
+                <button type="button" class="pill-btn" data-social-mode="unemployment">Youth Unemp.</button>
+              </div>
+            </div>
+            <svg id="chart-social" class="svg-chart" viewBox="0 0 620 310" role="img" aria-label="Burnout, Fertility and Youth Unemployment Chart"></svg>
+            <div class="chart-footnote">Sources: HKFYG (Late 2025 / Pub. Oct 2026), CUHK HKIAPS (2025), Jobsdb (2026, n=1,020), AXA (2024), Randstad (2025, n=750), YWCA (2025), C&amp;SD Table 210-06401 &amp; Vital Statistics.</div>
+          </div>
+
+          <figure class="photo-plate">
+            <img src="assets/office_burnout_6pm.jpg" alt="Central Hong Kong glass office towers brightly lit at 6:15 PM twilight while commuters walk calmly away on wet pavement" />
+            <figcaption>
+              <strong>Central at 6:15 PM.</strong> With no universal statutory cap on weekly working hours, Kisi's 2022 Work-Life Balance Index ranked Hong Kong #2 most overworked of 100 global cities (29.9% of full-time staff exceeding 48 hours/week). By 2025, 45% of surveyed Millennials reported having quiet quit (Randstad, full workforce sample <em>n</em>=750).
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reading-col" style="margin-top:28px;">
+          <p>
+            A rigorous reading of the evidence guards against sensationalism. In the Society for Community Organization's 2022 grassroots poll (<em>n</em>=100), <strong>69%</strong> said they would not lie flat; in the 2024 housing survey (<em>n</em>=367), <strong>59.1%</strong> said they would not cut pay to qualify for PRH; and in HKFYG's late-2025 wave (<em>n</em>=528, published Oct 2026), <strong>80.3%</strong> still felt useful while <strong>83.5%</strong> endorsed lifelong learning. Lingnan University and Oxfam (2023) went further, showing that low-income working youth (ages 18–29 earning &lt;HK$20,000/month) averaged <strong>HK$16,789</strong> in monthly personal living expenses and simply <em>"have no conditions to truly lie flat."</em>
+          </p>
+          <p>
+            Yet subtle shifts are unmistakable. Among secondary students surveyed by YWCA (2025, <em>n</em>=990, non-probability school sample), <strong>27.0%</strong> self-identified as lying flat (extrapolated by YWCA to ~88,000 students)—with <strong>41.2%</strong> sustaining it for over a year and <strong>65.2%</strong> viewing the choice neutrally or positively. In a separate 2025 survey by Baptist Oi Kwan Social Service (<em>n</em>=1,802), <strong>25.9%</strong> of secondary students reported moderate-to-extremely-severe depressive symptoms. Among Hong Kong youth aged 13–29 surveyed by HKFYG (May 2025, <em>n</em>=1,166), marriage intention was the lowest of six societies at <strong>36.0%</strong>, alongside a citywide Total Fertility Rate of just <strong>0.73</strong> in 2025 (C&amp;SD).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK DOCUMENTARY THEATER (8-MINUTE VIDEO) -->
+    <section class="cinema-band" id="documentary">
+      <div class="container">
+        <div class="chapter-header" style="margin-left:0;max-width:860px;">
+          <div class="chapter-kicker">Chapter III · 8-Minute Interactive Documentary &amp; OpenFilm Edition</div>
+          <h2>Watch: <em>Opting Out in a Hyper-Dense City</em> (08:00)</h2>
+          <p class="chapter-lead">Full English YouTube Video Essay with offline bundled neural voiceover (generated via credential-free Edge TTS), synchronized OpenFilm motion graphics, live captions, and toggleable Hong Kong Live-Action Director's Shooting Notes.</p>
+        </div>
+
+        <div class="video-frame-wrap">
+          <iframe class="video-iframe" src="../video/player.html" title="8-Minute Documentary: Opting Out in a Hyper-Dense City" allowfullscreen></iframe>
+        </div>
+
+        <div class="cinema-actions">
+          <span>Exact 08:00 (480.0s) cut synced to <code>video/assets/chapter_timings.json</code> &amp; <code>data/master_data.json</code> · 100% offline playback.</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="cinema-btn" href="../video/player.html" target="_blank">Open Standalone Player ↗</a>
+            <a class="cinema-btn" href="../video/SHOOTING_GUIDE_AND_STORYBOARD.md" target="_blank">30-Shot HK Shooting Guide ↗</a>
+            <a class="cinema-btn" href="../video/SCRIPT_8MIN_EN.md" target="_blank">Read 8-Min Script ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: CULTURAL LEXICON & EAST ASIAN MATRIX -->
+    <section class="chapter" id="culture">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker">Chapter IV · Cultural Dialects &amp; Regional Mirror</div>
+          <h2>Ten Terms That Define Hong Kong's Quiet Renegotiation</h2>
+          <p class="chapter-lead">From stoic <em>oi</em> (endurance) to <em>gong uk tong ping</em>, <em>slashers</em>, Shenzhen weekend decompression, and comparative East Asian patterns.</p>
+        </div>
+
+        <div class="lexicon-grid" id="lexicon-grid"></div>
+
+        <div class="split-grid" style="margin-top:44px;align-items:center;">
+          <div>
+            <h3 style="font-family:var(--font-serif);font-size:1.45rem;margin:0 0 8px;">East Asian &amp; Global Comparative Matrix</h3>
+            <p style="margin:0 0 16px;color:var(--ink-secondary);font-size:14px;">Select a society to compare structural triggers, housing-welfare cliffs, and institutional responses.</p>
+            <div class="region-tabs" id="region-tabs"></div>
+            <div class="region-detail" id="region-detail"></div>
+          </div>
+          <figure class="photo-plate">
+            <img src="assets/crossborder_crossroads.jpg" alt="Elevated Hong Kong commuter railway and pedestrian footbridge stretching toward misty New Territories hills at late afternoon" />
+            <figcaption>
+              <strong>Crossroads of stay, arbitrage, and exit.</strong> Official C&amp;SD windows recorded a cumulative net resident outflow of −129,600 across Mid-2020 to Mid-2022 (followed by a +212,000 net inflow in Mid-2022–2023 via talent schemes); for those staying in Hong Kong, weekend cross-border decompression (<em>bak soeng siu fai</em>) has become a pragmatic relief valve.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: POLICY SCORECARD, 14-SURVEY EXPLORER & EXHIBITION ARCHIVE -->
+    <section class="chapter" id="surveys">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-kicker">Chapter V · Policy Assessment &amp; Academic Archive</div>
+          <h2>Policy Responses, Counter-Evidence, and the Full 14-Survey Dataset</h2>
+          <p class="chapter-lead">Official under-30 PRH applications dropped 46% (2019/20–2023/24) and general-applicant Composite Waiting Time reached 4.4 years by Q3 2026—yet 80,600 non-elderly single QPS applicants (all eligible ages) remain outside headline waiting times.</p>
+        </div>
+
+        <div class="policy-grid" id="policy-grid"></div>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.5rem;margin:48px 0 6px;">Complete Verifiable Survey Compendium (2022–2026)</h3>
+        <p style="margin:0;color:var(--ink-secondary);font-size:14px;">Click or press Enter on any column header to sort, or filter across all 14 Hong Kong surveys compiled into <code>master_data.json</code>.</p>
+        <div class="table-controls">
+          <input type="search" id="survey-search" aria-label="Filter the 14 verifiable Hong Kong surveys" class="search-input" placeholder="Filter by organization, topic, or demographic (e.g. YWCA, burnout, PRH)..." />
+          <span style="font-family:Consolas;font-size:11.5px;color:#6E7680;">14 Verifiable Studies · Zero Fabricated Figures</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-sort="id" aria-sort="none"><button type="button" class="sort-btn">ID ↕</button></th>
+                <th data-sort="organization" aria-sort="none"><button type="button" class="sort-btn">Organization &amp; Study ↕</button></th>
+                <th data-sort="year" aria-sort="descending"><button type="button" class="sort-btn">Year ↕</button></th>
+                <th data-sort="sample_n" aria-sort="none"><button type="button" class="sort-btn">Sample ↕</button></th>
+                <th>Target &amp; Sampling</th>
+                <th data-sort="key_metric_pct" aria-sort="none"><button type="button" class="sort-btn">Headline Stat ↕</button></th>
+                <th>Key Secondary Findings</th>
+              </tr>
+            </thead>
+            <tbody id="survey-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- EXHIBITION DOWNLOADS -->
+        <h3 style="font-family:var(--font-serif);font-size:1.5rem;margin:48px 0 6px;">Academic Exhibition &amp; Research Downloads</h3>
+        <p style="margin:0;color:var(--ink-secondary);font-size:14px;">All deliverables below are generated programmatically from the exact same Single Source of Truth.</p>
+        <div class="download-grid">
+          <a class="dl-card" href="../reports/HK_Lying_Flat_Master_Database.xlsx" download>
+            <div class="dl-type">Excel Workbook (.xlsx)</div>
+            <div class="dl-name">Master Empirical Database</div>
+            <div class="dl-desc">6 worksheets, live dynamic Excel formulas, native charts, and 14-survey registry (built by GPT-6.2 Sol).</div>
+          </a>
+          <a class="dl-card" href="../reports/HK_Lying_Flat_Academic_Exhibition.pptx" download>
+            <div class="dl-type">Presentation Deck (.pptx)</div>
+            <div class="dl-name">18-Slide Academic Exhibition</div>
+            <div class="dl-desc">Publication-grade slides, 300-DPI figures, full citations, and presenter notes (built by GPT-6.2 Astra).</div>
+          </a>
+          <a class="dl-card" href="../video/SHOOTING_GUIDE_AND_STORYBOARD.md" target="_blank">
+            <div class="dl-type">Production Manual (.md)</div>
+            <div class="dl-name">30-Shot HK Shooting Guide</div>
+            <div class="dl-desc">6 real Hong Kong locations, lens/lighting notes, ambient audio, ethics &amp; OpenFilm clip-swap map.</div>
+          </a>
+          <a class="dl-card" href="../data/master_data.json" target="_blank">
+            <div class="dl-type">Machine Data (.json)</div>
+            <div class="dl-name">Single Source of Truth JSON</div>
+            <div class="dl-desc">Complete structured schema powering every chart, slide, spreadsheet, and documentary overlay.</div>
+          </a>
+        </div>
+
+        <!-- METHODOLOGICAL CAVEATS & REFERENCES -->
+        <div class="split-grid" style="margin-top:44px;">
+          <div class="chart-card">
+            <h3 class="chart-title">Methodological Limitations &amp; Academic Caveats</h3>
+            <p class="chart-sub">Transparent disclosure of sampling constraints and definition boundaries.</p>
+            <ol class="caveat-list" id="caveat-list"></ol>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title">Selected Peer-Reviewed &amp; Policy Citations</h3>
+            <p class="chart-sub">Verified DOIs and Legislative Council / HKSAR Research Office references.</p>
+            <ul class="caveat-list" id="citation-list" style="list-style:none;padding-left:0;"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>Opting Out in a Hyper-Dense City</strong> · Hong Kong Lying Flat Culture Empirical Investigation (English Edition)</div>
+      <div>Multi-AI Orchestration: Gemini 4 Neon &amp; Hydrogen × GPT-6.2 Sol &amp; Astra · Zero-Cost Offline Playback (Credential-Free Edge TTS Generation)</div>
+    </div>
+  </footer>
+
+  <script src="data_bundle.js"></script>
+  <script src="quiz_engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

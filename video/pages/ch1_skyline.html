@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<div class="stage">
+
+  <img id="bg" class="bg-photo" src="../assets/hero_skyline_dusk.jpg" alt="">
+  <div class="scrim"></div>
+  <div class="topbar"><span class="ch-tag">CHAPTER 01 / 06 · THE PARADOX OF THE SKYLINE</span><span>HONG KONG SOCIAL ISSUE INVESTIGATION (2015–2026)</span></div>
+  <div class="content">
+    <div id="beat1">
+      <div class="mono ochre" style="font-size:22px;letter-spacing:0.14em;margin-bottom:18px;">VICTORIA HARBOUR · 18:00 HKT</div>
+      <div class="h1">Opting Out in a<br>Hyper-Dense City</div>
+      <div class="lead">Behind the world's most expensive skyline sits a quiet generational recalculation: <strong style="color:#F3EFE6;">躺平 (Tangping) — Lying Flat in Hong Kong.</strong></div>
+    </div>
+    <div id="beat2" class="kpi-row" style="opacity:0;">
+      <div class="kpi-box">
+        <div class="kpi-lbl">Median Home Price-to-Income Multiple</div>
+        <div class="kpi-num crimson">14.1×</div>
+        <div class="kpi-sub">Rank <strong>#1 least affordable</strong> of 95 surveyed major markets for 16 consecutive years (down from 23.2× in 2021).</div>
+      </div>
+      <div class="kpi-box ochre-top">
+        <div class="kpi-lbl">Youth Upward Mobility Pessimism</div>
+        <div class="kpi-num ochre">59.7%</div>
+        <div class="kpi-sub">10-year high (late 2025, ages 15–39, n=528). Separate measure — negative life outlook: <strong>24.6% (2020) → 32.6% (2023) → 41.1% (2025)</strong>.</div>
+      </div>
+      <div class="kpi-box teal-top">
+        <div class="kpi-lbl">Evidence Base Audited</div>
+        <div class="kpi-num teal">14 Surveys</div>
+        <div class="kpi-sub">Cross-checked against C&amp;SD, HKHA, RVD, LegCo, and 10 peer-reviewed &amp; policy studies.</div>
+      </div>
+    </div>
+  </div>
+  <div class="source-foot"><span>Sources: Demographia International Housing Affordability (2026 Ed., Q3 2025); HKFYG Youth Value Indicators 2025 (pub. Oct 2026).</span><span>01 / 06</span></div>
+
+</div>
+<script type="module">
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+window.film = {
+  duration: 65.29,
+  frame(t) {
+    const safeT = Number.isFinite(t) ? clamp(t, 0, 65.29) : 0;
+
+    const p = clamp(safeT / 65.29, 0, 1);
+    document.getElementById('bg').style.transform = `scale(${(1.02 + p * 0.10).toFixed(4)})`;
+    const b2 = ease((safeT - 16) / 2.2);
+    document.getElementById('beat2').style.opacity = b2.toFixed(3);
+    document.getElementById('beat2').style.transform = `translateY(${((1 - b2) * 30).toFixed(1)}px)`;
+
+  }
+};
+window.film.frame(0);
+window.addEventListener('message', (ev) => {
+  const d = ev.data;
+  if (d && d.type === 'OPENFILM_FRAME' && typeof d.t === 'number') {
+    window.film.frame(d.t);
+  }
+});
+if (window.parent && window.parent !== window) {
+  window.parent.postMessage({ type: 'OPENFILM_READY', chapter: 1 }, '*');
+}
+</script>
+</body>
+</html>
